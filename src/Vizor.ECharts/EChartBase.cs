@@ -173,6 +173,7 @@ public abstract class EChartBase : ComponentBase, IAsyncDisposable
         {
             PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
             DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingNull,
+            TypeInfoResolver = new OnDemandTypeInfoResolver(),
 #if DEBUG
             WriteIndented = true
 #endif

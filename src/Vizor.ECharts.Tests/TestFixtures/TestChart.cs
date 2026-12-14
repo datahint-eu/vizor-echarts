@@ -28,6 +28,13 @@ internal sealed class TestChart : EChartBase
         return testOptions;
     }
 
+    public JsonSerializerOptions GetUncachedSerializerOptions(params JsonConverter[] converters)
+    {
+        CacheJsonSerializerOptions = false;
+        JsonConverters = converters;
+        return CreateSerializerOptions();
+    }
+
     public override Task UpdateAsync(bool executeDataLoader = true)
     {
         return Task.CompletedTask;
